@@ -1,0 +1,161 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --azul:#0d8cff;
+    --roxo:#43287a;
+    --roxo-escuro:#2f1c57;
+    --fundo:#eef3f8;
+    --texto:#1f2937;
+    --branco:#ffffff;
+}
+
+body{
+    background:linear-gradient(180deg,#2f3842,#1f2933);
+    min-height:100vh;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+}
+
+.container{
+    width:100%;
+    max-width:1300px;
+    background:var(--fundo);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+header{
+    background:linear-gradient(90deg,var(--azul),#1170c8);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 25px;
+}
+
+.logo{
+    width:75px;
+    height:75px;
+    border-radius:12px;
+    background:white;
+    padding:5px;
+}
+
+.btn{
+    background:var(--roxo);
+    color:white;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:var(--roxo-escuro);
+}
+
+.banner{
+    height:400px;
+    background-image:url("/JPA/img/sala.png");
+    background-size:cover;
+    background-position:center;
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+.banner h1{
+    position:relative;
+    z-index:1;
+    color:white;
+    text-align:center;
+    font-size:3rem;
+    padding:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card h2 a{
+    text-decoration:none;
+    color:var(--roxo);
+}
+
+.card p{
+    color:#444;
+    line-height:1.6;
+}
+
+footer{
+    background:linear-gradient(90deg,var(--azul),#1170c8);
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px;
+}
+
+.redes p,
+.creditos p{
+    margin:5px 0;
+}
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    footer{
+        flex-direction:column;
+        text-align:center;
+        gap:15px;
+    }
+
+    .banner{
+        height:250px;
+    }
+
+    .banner h1{
+        font-size:2rem;
+    }
+}

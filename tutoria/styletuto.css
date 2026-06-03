@@ -1,0 +1,157 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --azul: #0d8cff;
+    --roxo: #43287a;
+    --roxo-escuro: #2f1c57;
+    --fundo: #eef3f8;
+    --texto: #1f2937;
+    --borda: #d7dde5;
+    --sombra: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+body{
+    background: linear-gradient(180deg, #2f3842 0%, #1f2933 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container{
+    width: min(1300px, 100%);
+    background-color: var(--fundo);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+header{
+    background: linear-gradient(90deg, var(--azul), #1170c8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+}
+
+.logo{
+    width: 72px;
+    background-color: white;
+    padding: 6px;
+    border-radius: 14px;
+}
+
+header h1{
+    color: white;
+    font-size: clamp(1.4rem, 2.6vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+.btn{
+    background-color: var(--roxo);
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    transition: 0.25s ease;
+    font-weight: 700;
+}
+
+.btn:hover{
+    background-color: var(--roxo-escuro);
+}
+
+main{
+    display: flex;
+}
+
+.coluna{
+    flex: 1;
+    padding: 34px;
+    border-right: 1px solid var(--borda);
+    min-height: 650px;
+    background: white;
+}
+
+.coluna:last-child{
+    border-right: none;
+}
+
+.imagem{
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.coluna p{
+    font-size: 0.98rem;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+.coluna h3{
+    margin-bottom: 14px;
+    color: var(--texto);
+    font-size: 1.1rem;
+}
+
+.coluna ul{
+    margin-left: 22px;
+}
+
+.coluna li{
+    margin-bottom: 10px;
+    color: #444;
+}
+
+footer{
+    background: linear-gradient(90deg, var(--azul), #1170c8);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 24px;
+    font-size: 0.92rem;
+}
+
+.contato p{
+    margin-bottom: 8px;
+}
+
+.creditos{
+    font-size: 0.9rem;
+}
+
+@media (max-width: 900px){
+    main{
+        flex-direction: column;
+    }
+
+    .coluna{
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+        min-height: auto;
+    }
+
+    .coluna:last-child{
+        border-bottom: none;
+    }
+
+    header,
+    footer{
+        flex-direction: column;
+        text-align: center;
+    }
+}

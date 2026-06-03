@@ -1,0 +1,189 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+:root{
+    --azul: #0d8cff;
+    --roxo: #43287a;
+    --roxo-escuro: #2f1c57;
+    --fundo: #eef3f8;
+    --texto: #1f2937;
+    --borda: #cfd6df;
+    --branco: #ffffff;
+    --sombra: 0 10px 30px rgba(0,0,0,0.10);
+}
+
+body{
+    background: linear-gradient(180deg, #2f3842 0%, #1f2933 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container{
+    width: min(1500px, 100%);
+    background: var(--fundo);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+header{
+    background: linear-gradient(90deg, var(--azul), #1170c8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+}
+
+.logo{
+    width: 72px;
+    background: white;
+    padding: 6px;
+    border-radius: 14px;
+}
+
+header h1{
+    color: white;
+    font-size: clamp(1.4rem, 2.6vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+.btn{
+    background-color: var(--roxo);
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    transition: 0.25s ease;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.btn:hover{
+    background-color: var(--roxo-escuro);
+}
+
+.eletivas{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: #e9edf2;
+}
+
+.card{
+    background: #ededed;
+    border-right: 1px solid #8f8f8f;
+    padding: 34px 26px;
+    min-height: 620px;
+}
+
+.card:last-child{
+    border-right: none;
+}
+
+.card h2{
+    color: #cc6c67;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 18px;
+    line-height: 1.25;
+}
+
+.card p{
+    font-size: 1rem;
+    color: #222;
+    line-height: 1.55;
+    margin-bottom: 22px;
+    text-align: justify;
+}
+
+.imagem{
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.10);
+    display: block;
+}
+
+@media (max-width: 1100px){
+    .eletivas{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card{
+        border-right: none;
+        border-bottom: 1px solid #8f8f8f;
+    }
+
+    .card:nth-child(2n){
+        border-right: none;
+    }
+}
+
+@media (max-width: 700px){
+    body{
+        padding: 10px;
+    }
+
+    .eletivas{
+        grid-template-columns: 1fr;
+    }
+
+    .card{
+        border-right: none;
+        min-height: auto;
+    }
+
+    header{
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+footer{
+    background: linear-gradient(90deg, var(--azul), #1170c8);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 24px;
+    font-size: 0.92rem;
+}
+
+.redes p,
+.creditos p,
+.contato p{
+    margin-bottom: 8px;
+}
+
+@media (max-width: 900px){
+    main{
+        flex-direction: column;
+    }
+
+    .coluna{
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+        min-height: auto;
+    }
+
+    .coluna:last-child{
+        border-bottom: none;
+    }
+
+    header,
+    footer{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cards{
+        grid-template-columns: 1fr;
+    }
+}
